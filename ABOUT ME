@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About EC - NISHITH</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .container {
+      background: white;
+      max-width: 600px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    img.logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 3px solid #2c3e50;
+      background: white;
+    }
+    .social-links a {
+      margin: 0 15px;
+      color: #2c3e50;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    .social-links a:hover {
+      color: #3498db;
+    }
+    #mute-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #mute-btn:hover {
+      background-color: #3498db;
+    }
+    #bg-music {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://files.catbox.moe/k3xyfr.webp" alt="EC - NISHITH Logo" class="logo" />
+    <h1>Hello, I'm EC - NISHITH</h1>
+    <p>Welcome to my personal website! I'm passionate about technology, learning, and sharing knowledge. Here you can learn more about me and what I do.</p>
+    <p>Feel free to connect with me on Discord or YouTube.</p>
+    <div class="social-links">
+      <a href="https://discord.gg/HE6YsGuV" target="_blank">Discord</a> |
+      <a href="https://www.youtube.com/channel/UCqyrL5tKK4GH8OH4aN745uA" target="_blank">YouTube</a>
+    </div>
+    <button id="mute-btn">Unmute/Mute Music</button>
+  </div>
+
+  <iframe id="bg-music" 
+    src="https://www.youtube.com/embed/IrPnrcKRNQA?autoplay=1&loop=1&playlist=IrPnrcKRNQA&controls=0&mute=1&modestbranding=1&iv_load_policy=3" 
+    allow="autoplay" 
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    const iframe = document.getElementById('bg-music');
+    const muteBtn = document.getElementById('mute-btn');
+    let isMuted = true;
+
+    muteBtn.addEventListener('click', () => {
+      if (isMuted) {
+        iframe.src = "https://www.youtube.com/embed/IrPnrcKRNQA?autoplay=1&loop=1&playlist=IrPnrcKRNQA&controls=0&mute=0&modestbranding=1&iv_load_policy=3";
+        isMuted = false;
+      } else {
+        iframe.src = "https://www.youtube.com/embed/IrPnrcKRNQA?autoplay=1&loop=1&playlist=IrPnrcKRNQA&controls=0&mute=1&modestbranding=1&iv_load_policy=3";
+        isMuted = true;
+      }
+    });
+  </script>
+</body>
+</html>
